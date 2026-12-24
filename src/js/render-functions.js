@@ -5,7 +5,7 @@ const gallery = document.querySelector('.gallery');
 const loader = document.querySelector('.loader');
 
 const lightbox = GLightbox({
-  selector: 'gallery a',
+  selector: '.gallery a',
   loop: true,
 });
 
