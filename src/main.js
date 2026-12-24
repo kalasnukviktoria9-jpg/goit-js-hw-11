@@ -16,10 +16,13 @@ import {
 
 const form = document.querySelector('.form');
 
-form.addEventListener('submit', event => {
+form.addEventListener('submit', handleSubmit);
+
+function handleSubmit(event) {
   event.preventDefault();
 
-  const query = form.elements['search-text'].value.trim();
+  const query = event.currentTarget.elements['search-text'].value.trim();
+
   clearGallery();
 
   if (!query) {
@@ -45,8 +48,11 @@ form.addEventListener('submit', event => {
     .finally(() => {
       hideLoader();
     });
-});
+}
 
 function showError(message) {
-  iziToast.error({ message, position: 'topRight' });
+  iziToast.error({
+    message,
+    position: 'topRight',
+  });
 }

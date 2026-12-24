@@ -4,7 +4,7 @@ import 'glightbox/dist/css/glightbox.min.css';
 const gallery = document.querySelector('.gallery');
 const loader = document.querySelector('.loader');
 
-const lightbox = GLightbox({ selector: '.gallery-link' });
+const lightbox = GLightbox({ selector: '.gallery a' });
 
 export function createGallery(images) {
   const markup = images
@@ -18,17 +18,17 @@ export function createGallery(images) {
         comments,
         downloads,
       }) => `
-        <li class="gallery-item">
-          <a class="gallery-link" href="${largeImageURL}">
-            <img class="gallery-image" src="${webformatURL}" alt="${tags}" />
-          </a>
-          <ul class="stats">
-            <li><b>Likes</b><span>${likes}</span></li>
-            <li><b>Views</b><span>${views}</span></li>
-            <li><b>Comments</b><span>${comments}</span></li>
-            <li><b>Downloads</b><span>${downloads}</span></li>
-          </ul>
-        </li>`
+      <li class="gallery-item">
+        <a class="gallery-link" href="${largeImageURL}">
+          <img class="gallery-image" src="${webformatURL}" alt="${tags}" />
+        </a>
+        <ul class="stats">
+          <li><b>Likes</b><span>${likes}</span></li>
+          <li><b>Views</b><span>${views}</span></li>
+          <li><b>Comments</b><span>${comments}</span></li>
+          <li><b>Downloads</b><span>${downloads}</span></li>
+        </ul>
+      </li>`
     )
     .join('');
 
